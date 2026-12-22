@@ -89,51 +89,22 @@ CRAN 公開済み (最新リリース 0.3.0．2026-10-05 受理)．
 
 - それ以前は [notes/history.md](notes/history.md) を見る．
 
-### 積み残し
+### 未了・次にやること
 
-**【完了 2026-10-05】0.3.0 は CRAN に受理された** (提出・確認リンク・受理が同日．
-自動チェックは r-devel の Linux・Windows とも OK)．タグ `v0.3.0` (`66f835f`) を push し，
-版数を `0.3.0.9000` に上げて `main` と `develop` の両方へ入れた．
-**次の提出は CRAN の目安から 2026-11-05 以降** (急ぐ理由が無ければ 12 月)．
+**するべきことはこの一覧だけに書く** (ほかの節には番号で指す)．終わったら行を消し，経緯は [history](notes/history.md) へ．
+2026-12-22 にまとめる前の記述は history の「2026-12-22 (まとめる前の「次にやること」)」に原文がある．
 
-- 版数上げは `develop` でコミットして `main` へ merge した (前回は `main` 側で直接)．
-  この PC で `git checkout main` が `unable to write new index file` で途中停止し，
-  作業ツリーだけが `main` の内容になったため．以後は `git merge-tree --write-tree` と
-  `commit-tree` で，作業ツリーを切り替えずに `main` を進めている．
+#### C. 相手待ち・別の機会
 
-0.2.2 の CRAN 対応はすべて完了 (受理・main マージ・版数上げ・push まで済み)．
+1. **次の CRAN 提出**．目安は 2026-11-05 以降 (CRAN の方針は「1〜2ヶ月に1回より頻繁にはしない」．前回 0.3.0 は 10-05)．CRAN から check の失敗や依存の変更で連絡が来たら，期間を待たずに直ちに出す．
+   提出直前に，`DESCRIPTION` の版数を上げる → `NEWS.md` に日付を入れる → `cran-comments.md` を更新 → `check(--as-cran)` を回し直す．手順は [notes/history.md](notes/history.md)．
+2. **pkgdown サイトに TWINSPAN の vignette が載ったことを確認する** ([notes/twinspan.md](notes/twinspan.md)．状態未確認)．
+3. **`pyrifos` の深い分割の差** (同点の破り方の違いとみられる．[notes/twinspan.md](notes/twinspan.md)．6 データで原典と一致したという記述と食い違うため，状態未確認)．
 
-**【変更 2026-09-26・ユーザ指示】次の CRAN 提出は 2026-10-05，版数は 0.3.0**．
-0.2.2 の提出 (08-22) から約 1.5ヶ月で，CRAN の目安「1〜2ヶ月」の範囲内．
-以下は 09-02 に「10-23 以降」と決めたときの根拠 (記録として残す)．
+### CRAN 対応と開発の決まり
 
-- CRAN の方針は「**1〜2ヶ月に1回より頻繁にはしない**」
-  ("no more than every 1-2 months" seems appropriate．
-  <https://cran.r-project.org/web/packages/policies.html>)．
-  **0.2.2 の提出は 2026-08-22 (受理 08-23)** なので，1ヶ月なら 09-22，2ヶ月なら 10-23．
-- **2ヶ月側を採る**．急ぐ理由が無く，TWINSPAN は公開前で実利用を経ていない．
-  急いで 0.3.0 を出して数週間後に 0.3.1 を出すのが，CRAN が最も嫌う形になる．
-  今回のバグ6件も読み直しで見つかったもので，詰める余地がまだある．
-- **版数は 0.2.3 ではなく 0.3.0**．TWINSPAN 一式・vignette の新設・
-  引数名の変更 (`include_self`) を含み，パッチ番号では実態を表さない．
-- **例外**: CRAN から check の失敗や依存の変更で連絡が来たら，
-  **期間を待たずに直ちに出す**．この目安の対象外．
-- 提出直前にやること: `DESCRIPTION` を 0.3.0 に上げる →
-  `NEWS.md` に日付を入れる → `cran-comments.md` を更新 →
-  `check(--as-cran)` を回し直す．
-
-TWINSPAN (`develop` へ merge 済み．詳細は [notes/twinspan.md](notes/twinspan.md))
-
-- **【決定 2026-08-27】pure R の独立実装のままとし，現時点では原典との完全一致は追わない**．
-  `?twinspan` に既知の差異と，原典どおりの結果が要る場合の案内 (jarioksa/twinspan) を明記済み．
-- **【訂正 2026-09-02】`max_depth` の既定は 6** (原典の `levmax`)．
-  2026-08-27 にいったん 7 にしたが，実測に合わせて 6 に戻してある．
-- **【完了 2026-08-27】README への記載，vignette の新設，`develop` への merge**．
-1. **【完了 2026-09-02】`devtools::check(--as-cran)` を通した**．
-   **Status: OK (0 errors / 0 warnings / 0 notes)**．vignette を足した後も問題なし．
-2. **【完了 2026-09-03】`main` へ merge して push した**．
-   `.github/workflows/pkgdown.yaml` の trigger は `main`/`master` への push なので，
-   これで pkgdown サイトに vignette が載る (`develop` への push では走らない)．
+- 版数上げは `develop` でコミットして `main` へ merge した (0.3.0)．この PC で `git checkout main` が `unable to write new index file` で途中停止したことがあり，以後は `git merge-tree --write-tree` と `commit-tree` で，作業ツリーを切り替えずに `main` を進めている．
+- TWINSPAN の `max_depth` の既定は 6 (原典の `levmax`)．
 
 ### 2026-09-02 の点検で直したもの
 
